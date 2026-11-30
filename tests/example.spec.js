@@ -310,3 +310,19 @@ test('verificar que el contador desaparece al eliminar el ultimo producto', asyn
 
 await expect(page.locator('.cart_item')).toHaveCount(0);
 });
+
+test('intentar checkout con carrito vacio', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.fill('[data-test="username"]', 'standard_user');
+  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.click('[data-test="login-button"]');
+
+  await page.click('.shopping_cart_link');
+
+  await expect(page.locator('.cart_item')).toHaveCount(0);
+
+  await page.locator('[data-test="checkout"]').click();
+
+  await expect(page).toHaveURL(/checkout-step-one/);
+});
