@@ -326,3 +326,25 @@ test('intentar checkout con carrito vacio', async ({ page }) => {
 
   await expect(page).toHaveURL(/checkout-step-one/);
 });
+
+test('checkout sin codigo postal', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.fill('[data-test="username"]', 'standard_user');
+  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.click('[data-test="login-button"]');
+
+  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+  await page.click('.shopping_cart_link');
+  await page.click('[data-test="checkout"]');
+
+  await page.fill('[data-test="firstName"]', 'Pamela');
+  await page.fill('[data-test="lastName"]', 'Arias');
+
+  await page.locator('[data-test="continue"]').click();
+
+  await expect(page.locator('[data-test="error"]')).toBeVisible();
+  await expect(page.locator('[data-test="error"]')).toHaveText(
+    'Error: Postal Code is required'
+  );
+});
