@@ -1,5 +1,12 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+async function iniciarSesion(page, usuario, contraseña) {
+ 
+  await page.goto('https://www.saucedemo.com/');
+  await page.fill('[data-test="username"]', 'standard_user');
+  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.click('[data-test="login-button"]');
+}
 
 test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
@@ -345,6 +352,42 @@ test('checkout sin codigo postal', async ({ page }) => {
 
   await expect(page.locator('[data-test="error"]')).toBeVisible();
   await expect(page.locator('[data-test="error"]')).toHaveText(
-    'Error: Postal Code is required'
-  );
+  'Error: Postal Code is required'
+);
+await expect(page).toHaveURL(/checkout-step-one/);
+});
+
+test('checkout sin completar el apellido', async ({ page }) => {
+  await iniciarSesion(page, 'standard_user', 'secret_sauce');
+
+  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+  await page.click('.shopping_cart_link');
+  await page.click('[data-test="checkout"]');
+
+  await page.fill('[data-test="firstName"]', 'Pamela');
+  await page.fill('[data-test="postalCode"]', '04001');
+
+  await page.locator('[data-test="continue"]').click();
+
+  await expect(page.locator('[data-test="error"]')).toBeVisible();
+  await expect(page.locator('[data-test="error"]'))
+    .toHaveText('Error: Last Name is required');
+
+  await expect(page).toHaveURL(/checkout-step-one/);
+});
+
+test('checkout con todos los campos vacios', async ({ page }) => {
+  await iniciarSesion(page, 'standard_user', 'secret_sauce');
+
+  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+  await page.click('.shopping_cart_link');
+  await page.click('[data-test="checkout"]');
+
+  await page.locator('[data-test="continue"]').click();
+
+  await expect(page.locator('[data-test="error"]')).toBeVisible();
+  await expect(page.locator('[data-test="error"]'))
+    .toHaveText('Error: First Name is required');
+
+  await expect(page).toHaveURL(/checkout-step-one/);
 });
