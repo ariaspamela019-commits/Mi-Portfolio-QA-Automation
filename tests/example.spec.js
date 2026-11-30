@@ -291,3 +291,22 @@ test('verificar contador al eliminar un producto', async ({ page }) => {
 
   await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
 });
+
+test('verificar que el contador desaparece al eliminar el ultimo producto', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.fill('[data-test="username"]', 'standard_user');
+  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.click('[data-test="login-button"]');
+
+  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+
+  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+
+  await page.click('[data-test="remove-sauce-labs-backpack"]');
+
+  await expect(page.locator('.shopping_cart_badge')).toHaveCount(0);
+  await page.click('.shopping_cart_link');
+
+await expect(page.locator('.cart_item')).toHaveCount(0);
+});
