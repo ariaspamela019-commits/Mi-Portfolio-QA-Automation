@@ -190,3 +190,104 @@ test('finalizar compra correctamente', async ({ page }) => {
 
   await expect(page.locator('.complete-header')).toHaveText('Thank you for your order!');
 });
+
+test('ordenar productos por precio de menor a mayor', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+await page.locator('[data-test="product-sort-container"]').selectOption('lohi');
+const precios = await page.locator('.inventory_item_price').allTextContents();
+const preciosNumericos = precios.map(precio => Number(precio.replace('$', '')));
+expect(preciosNumericos).toEqual([...preciosNumericos].sort((a, b) => a - b));
+expect(preciosNumericos[0]).toBe(7.99);
+});
+
+test('ordenar productos por precio de mayor a menor', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  await page.locator('[data-test="product-sort-container"]').selectOption('hilo');
+
+  const precios = await page.locator('.inventory_item_price').allTextContents();
+
+  const preciosNumericos = precios.map(precio => Number(precio.replace('$', '')));
+
+  expect(preciosNumericos).toEqual(
+    [...preciosNumericos].sort((a, b) => b - a)
+  );
+
+  expect(preciosNumericos[0]).toBe(49.99);
+});
+test('login con contraseña incorrecta', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('contraseña_incorrecta');
+  await page.locator('[data-test="login-button"]').click();
+
+
+});
+
+test('ordenar productos alfabeticamente de A a Z', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  await page.locator('[data-test="product-sort-container"]').selectOption('az');
+
+  const nombres = await page.locator('.inventory_item_name').allTextContents();
+
+  expect(nombres).toEqual([...nombres].sort());
+});
+
+test('ordenar productos alfabeticamente de Z a A', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  await page.locator('[data-test="product-sort-container"]').selectOption('za');
+
+  const nombres = await page.locator('.inventory_item_name').allTextContents();
+
+  expect(nombres).toEqual([...nombres].sort().reverse());
+});
+
+test('verificar contador al agregar dos productos', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+
+  await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
+
+  await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
+});
+
+test('verificar contador al eliminar un producto', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
+
+  await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
+
+  await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
+
+  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+});
