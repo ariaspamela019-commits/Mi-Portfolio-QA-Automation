@@ -1,11 +1,22 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
-async function iniciarSesion(page, usuario, contraseña) {
- 
+async function iniciarSesion(page, usuario, password) {
   await page.goto('https://www.saucedemo.com/');
-  await page.fill('[data-test="username"]', 'standard_user');
-  await page.fill('[data-test="password"]', 'secret_sauce');
+  await page.fill('[data-test="username"]', usuario);
+  await page.fill('[data-test="password"]', password);
   await page.click('[data-test="login-button"]');
+}
+async function iniciarSesionTheInternet(page, usuario, password) {
+  await page.goto('https://the-internet.herokuapp.com/login');
+  await page.getByLabel('Username').fill(usuario);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Login' }).click();
+}
+async function verificarMensajeError(page, mensaje) {
+  const error = page.locator('[data-test="error"]');
+
+  await expect(error).toBeVisible();
+  await expect(error).toHaveText(mensaje);
 }
 
 test('has title', async ({ page }) => {
@@ -24,13 +35,10 @@ test('get started link', async ({ page }) => {
   // Expects page to have a heading with the name of Installation.
   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
-test('login correcto', async ({ page }) => {await page.goto('https://the-internet.herokuapp.com/login');
- await page.getByLabel('Username').fill('tomsmith');
-await page.getByLabel('Password').fill('SuperSecretPassword!');await page.getByRole('button', { name: 'Login' }).click();
- await expect(page.locator('h2')).toHaveText('Secure Area');
- await expect(page).toHaveURL('https://the-internet.herokuapp.com/secure');
- });
-
+test('login correcto', async ({ page }) => {
+  await iniciarSesionTheInternet(page, 'tomsmith', 'SuperSecretPassword!');
+  await verificarLoginTheInternet(page);
+});
 test('login incorrecto', async ({ page }) => {
     await page.goto('https://www.saucedemo.com/');
     await expect(page).toHaveURL('https://www.saucedemo.com/');
@@ -391,3 +399,21 @@ test('checkout con todos los campos vacios', async ({ page }) => {
 
   await expect(page).toHaveURL(/checkout-step-one/);
 });
+
+test('login con usuario bloqueado', async ({ page }) => {
+  await iniciarSesion(page, 'locked_out_user', 'secret_sauce');
+
+ await verificarMensajeError(
+  page,
+  'Epic sadface: Sorry, this user has been locked out.'
+);
+});
+
+async function verificarLoginCorrecto(page) {
+  await expect(page).toHaveURL(/inventory.html/);
+  await expect(page.locator('.title')).toHaveText('Products');
+}
+async function verificarLoginTheInternet(page) {
+  await expect(page).toHaveURL('https://the-internet.herokuapp.com/secure');
+  await expect(page.locator('h2')).toHaveText('Secure Area');
+}
