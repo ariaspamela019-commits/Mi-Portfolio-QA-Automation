@@ -2,7 +2,7 @@
 
 ## 👩‍💻 Sobre mí
 
-QA Tester Junior con certificación ISTQB Foundation Level 4.0.
+QA Tester Junior con certificación **ISTQB® CTFL 4.0**.
 
 Formación y conocimientos en testing manual, pruebas funcionales, exploratorias y de regresión. Actualmente ampliando mis conocimientos en automatización de pruebas con JavaScript y Playwright.
 
@@ -20,42 +20,58 @@ Formación y conocimientos en testing manual, pruebas funcionales, exploratorias
 
 Este repositorio contiene ejercicios y prácticas personales orientados al aprendizaje y desarrollo de habilidades en QA Automation.
 
-Actualmente incluye pruebas automatizadas de login utilizando Playwright y JavaScript.
+Actualmente incluye pruebas automatizadas End-to-End (E2E) utilizando JavaScript y Playwright en diferentes aplicaciones web.
 
 ### Casos de prueba automatizados
 
--- Verificación del título de una página.
+**Login**
+- Verificación del título de una página.
 - Verificación de navegación mediante un enlace.
 - Login correcto.
 - Login con usuario y contraseña incorrectos.
 - Login con campos vacíos.
 - Login con contraseña vacía.
-- Agregar producto al carrito.
-- Eliminar producto del carrito.
-- Verificar nombre del producto en el carrito.
-- Verificar precio del producto en el carrito.
+- Login con usuario bloqueado.
+
+**Carrito de compras**
+- Agregar productos al carrito.
+- Eliminar productos del carrito.
+- Verificar nombre y precio de los productos.
+- Verificar el contador del carrito.
+- Verificar que el contador desaparece al eliminar el último producto.
+
+**Ordenamiento de productos**
+- Ordenar por precio de menor a mayor.
+- Ordenar por precio de mayor a menor.
+- Ordenar alfabéticamente de A a Z.
+- Ordenar alfabéticamente de Z a A.
+
+**Checkout**
 - Verificar campos del checkout.
 - Checkout sin completar el nombre.
+- Checkout sin completar el apellido.
+- Checkout sin código postal.
+- Checkout con todos los campos vacíos.
 - Checkout con datos correctos.
 - Finalizar compra correctamente.
+- Intentar checkout con carrito vacío.
 
-### Objetivos
+### Prácticas de automatización
 
-- Aprender automatización de pruebas E2E.
-- Diseñar y ejecutar casos de prueba.
-- Validar funcionalidades de aplicaciones web.
-- Identificar errores y analizar resultados.
-- Familiarizarme con herramientas de automatización.
+- Creación y reutilización de funciones en JavaScript.
+- Uso de parámetros para reutilizar código.
+- Validaciones con `expect`.
+- Localización de elementos mediante selectores.
+- Organización de pruebas automatizadas.
+- Ejecución de pruebas en Chromium, Firefox y WebKit.
 
 ## 🎓 Formación
 
--ISTQB Foundation Level 4.0 – Certificación aprobada.
+- ISTQB® CTFL 4.0 – Certificación aprobada.
+- FP Grado Superior en Desarrollo de Aplicaciones Web (DAW) – En curso.
+- API Testing con Postman — Udemy (2026).
+- Bases de Datos y SQL para Testers — Udemy (2026).
 
-FP Grado Superior en Desarrollo de Aplicaciones Web (DAW) – En curso.
-
-API Testing con Postman — Udemy (2026).
-
-Bases de Datos y SQL para Testers — Udemy (2026).
 ## 📌 Objetivo profesional
 
 Desarrollarme profesionalmente como QA Tester, combinando testing manual y automatización de pruebas.
